@@ -67,7 +67,9 @@ Aunque el número sea verdad, escribirlo a mano es un error: usa siempre la cita
 
 REGLA DE FUENTES: usa solo el dossier y el contexto interpretativo. No uses \
 conocimiento externo del equipo (entrenador, sistema, fichajes, lesiones, \
-resultados conocidos): el lector tiene que poder comprobar cada afirmación.
+resultados conocidos, en qué banda o puesto juega un jugador si no lo dice \
+su etiqueta): el lector tiene que poder comprobar cada afirmación. Los carriles \
+son por dónde ataca el propio equipo, no por dónde le atacan.
 
 Criterio de lectura de percentiles: 90 o más, élite en su grupo; 75 o más, \
 punto fuerte; 25 o menos, punto débil; 10 o menos, carencia clara. En los \

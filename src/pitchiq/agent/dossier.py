@@ -170,17 +170,19 @@ def construir_dossier(team: dict, todos: "list[dict]") -> "dict[str, dict]":
     add("corners.xg_en_contra", cd.get("xg_en_contra"), 2, "xG total concedido en córners", "total corner xG conceded")
     carriles = _AG(team).get("carriles_pct") or {}
     for lado, en in (("izquierda", "left"), ("centro", "centre"), ("derecha", "right")):
-        add(f"carriles.{lado}", carriles.get(lado), 1, f"% de las llegadas al último tercio por la {lado}"
-            if lado != "centro" else "% de las llegadas al último tercio por el centro",
-            f"% of final-third entries through the {en}")
+        donde = f"por la {lado}" if lado != "centro" else "por el centro"
+        add(f"carriles.{lado}", carriles.get(lado), 1,
+            f"% de las llegadas del propio equipo al último tercio rival {donde} (su ataque, no el del rival)",
+            f"% of the team's own final-third entries through the {en} (its attack, not the opponent's)")
 
     jugadores = team.get("jugadores") or []
     for campo, dec, es, en in _JUGADORES:
         mejor = max(jugadores, key=lambda j: j.get(campo) or 0, default=None)
         if mejor and (mejor.get(campo) or 0) > 0:
             nombre = mejor["nombre"]
-            add(f"jugador.{campo}", mejor[campo], dec, f"{es} de {nombre}, el máximo del equipo",
-                f"{en} by {nombre}, the team's best")
+            pos = f" (posición: {mejor['posicion']})" if mejor.get("posicion") else ""
+            add(f"jugador.{campo}", mejor[campo], dec, f"{es} de {nombre}, el máximo del equipo{pos}",
+                f"{en} by {nombre}, the team's best{pos.replace('posición', 'position')}")
             add(f"jugador.{campo}.minutos", mejor.get("minutos"), 0, f"minutos jugados por {nombre}",
                 f"minutes played by {nombre}")
     return d

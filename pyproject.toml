@@ -61,3 +61,7 @@ markers = [
     "e2e: tests de la web en un navegador real con Playwright (excluidos por defecto)",
 ]
 addopts = "-m 'not network and not e2e'"
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
